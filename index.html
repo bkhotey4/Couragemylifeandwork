@@ -2290,6 +2290,16 @@
       </div>
       <p class="hint" id="backup-msg" role="status"></p>
     </div>
+    <div class="panel" id="remind" hidden>
+      <h3>每日提醒</h3>
+      <p class="hint">每天固定時間，手機跳出一句話，提醒你記心情、記成果，或只是休息一下。</p>
+      <div class="row-btns">
+        <label>時間 <input type="time" id="remind-time" value="21:30"></label>
+        <button type="button" id="remind-on">開啟提醒</button>
+        <button type="button" id="remind-off" class="ghost">關閉</button>
+      </div>
+      <p class="hint" id="remind-msg" role="status"></p>
+    </div>
   </section>
 
   <section class="repair" id="repair">
@@ -2711,6 +2721,8 @@
     catch (e) { flash(btn, "無法複製，請手動選取"); }
   };
   const download = (blob, name) => {
+    // 在 App 裡沒有瀏覽器的下載功能，改由 native.js 存檔後開分享選單
+    if (window.nativeSave) return window.nativeSave(blob, name);
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
     a.download = name;
@@ -3163,8 +3175,10 @@ ${num(qs, "（請勾選至少一個問題）")}
   window.addEventListener("afterprint", () => document.body.classList.remove("print-repair"));
 </script>
 <script src="tools.js"></script>
+<script src="native.js"></script>
 <script>
-  if ("serviceWorker" in navigator && location.protocol === "https:") {
+  // App 版的檔案本來就在手機裡，不需要離線快取
+  if ("serviceWorker" in navigator && location.protocol === "https:" && !window.isNativeApp) {
     navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).catch(() => {});
   }
 </script>

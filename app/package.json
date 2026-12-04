@@ -1,0 +1,19 @@
+{
+  "name": "courage-android",
+  "private": true,
+  "description": "把「考績之後，再站起來」網站包成 Android App。由 GitHub Actions 編譯，請看 app/README.md。",
+  "scripts": {
+    "prepare-www": "node build.mjs www",
+    "patch-android": "node build.mjs android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.0.0",
+    "@capacitor/core": "^7.0.0",
+    "@capacitor/filesystem": "^7.0.0",
+    "@capacitor/local-notifications": "^7.0.0",
+    "@capacitor/share": "^7.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.0.0"
+  }
+}

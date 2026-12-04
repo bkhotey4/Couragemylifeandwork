@@ -1,0 +1,13 @@
+{
+  "appId": "io.github.bkhotey4.courage",
+  "appName": "再站起來",
+  "webDir": "www",
+  "android": {
+    "backgroundColor": "#f7f4ee"
+  },
+  "plugins": {
+    "LocalNotifications": {
+      "iconColor": "#b5452b"
+    }
+  }
+}
