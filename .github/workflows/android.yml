@@ -8,6 +8,7 @@ on:
     paths:
       - "index.html"
       - "sleep.html"
+      - "privacy.html"
       - "books.js"
       - "tools.js"
       - "native.js"

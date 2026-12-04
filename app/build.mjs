@@ -21,7 +21,7 @@ if (step === "www") {
   rmSync(www, { recursive: true, force: true });
   mkdirSync(www);
   // sw.js 不放進 App：檔案本來就在手機裡，不需要離線快取
-  for (const f of ["index.html", "sleep.html", "books.js", "tools.js", "native.js", "manifest.webmanifest"]) {
+  for (const f of ["index.html", "sleep.html", "privacy.html", "books.js", "tools.js", "native.js", "manifest.webmanifest"]) {
     copyFileSync(join(site, f), join(www, f));
   }
   cpSync(join(site, "icons"), join(www, "icons"), { recursive: true });
